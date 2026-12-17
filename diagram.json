@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "Afonso Costa",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 93, "left": 2.8, "attrs": {} },
+    {
+      "type": "board-esp32-s2-devkitm-1",
+      "id": "esp",
+      "top": 106.71,
+      "left": -110.17,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 156.74,
+      "left": 77.03,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "encoder1",
+      "top": 137.4,
+      "left": 202.9,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.1", "bb1:tn.1", "black", [ "h0" ] ],
+    [ "esp:5V", "bb1:tp.1", "red", [ "h10.06", "v-23.38", "h58.4" ] ],
+    [ "bb1:tn.7", "bb1:10t.b", "black", [ "v0" ] ],
+    [ "bb1:tp.8", "bb1:11t.b", "red", [ "v0" ] ],
+    [ "bb1:tp.50", "bb1:bp.50", "red", [ "v0" ] ],
+    [ "bb1:tn.49", "bb1:bn.49", "black", [ "v0" ] ],
+    [ "bb1:bn.19", "bb1:24b.i", "black", [ "v0" ] ],
+    [ "encoder1:VCC", "bb1:bp.20", "red", [ "v0" ] ],
+    [ "encoder1:SW", "esp:8", "green", [ "v86.4", "h-268.9", "v-91.82" ] ],
+    [ "encoder1:DT", "esp:7", "gold", [ "v96", "h-288.1", "v-91.82" ] ],
+    [ "encoder1:CLK", "esp:6", "blue", [ "v76.8", "h-297.6", "v-53.42" ] ],
+    [ "oled1:GND", "bb1:10t.c", "", [ "$bb" ] ],
+    [ "oled1:VCC", "bb1:11t.c", "", [ "$bb" ] ],
+    [ "oled1:SCL", "bb1:12t.c", "", [ "$bb" ] ],
+    [ "oled1:SDA", "bb1:13t.c", "", [ "$bb" ] ],
+    [ "encoder1:CLK", "bb1:28b.h", "", [ "$bb" ] ],
+    [ "encoder1:DT", "bb1:27b.h", "", [ "$bb" ] ],
+    [ "encoder1:SW", "bb1:26b.h", "", [ "$bb" ] ],
+    [ "encoder1:VCC", "bb1:25b.h", "", [ "$bb" ] ],
+    [ "encoder1:GND", "bb1:24b.h", "", [ "$bb" ] ],
+    [ "esp:10", "oled1:SDA", "green", [ "h9.6", "v-134.4", "h163.2" ] ],
+    [ "esp:9", "oled1:SCL", "green", [ "h19.2", "v-134.4", "h134.4", "v9.6" ] ]
+  ],
+  "dependencies": {}
+}
